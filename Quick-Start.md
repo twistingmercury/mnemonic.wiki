@@ -67,7 +67,7 @@ curl -s -X POST localhost:8080/v1/api/patterns \
   }'
 ````
 
-The API answers `202 Accepted`. It has saved the pattern and will add the search data in the background. The `[//]: pattern` lines mark the sections that get searched.
+The API answers `202 Accepted`. It has saved the pattern and will add the search data in the background. The `[//]: pattern` lines mark the sections that get searched. To write your own, see [Writing patterns](Writing-Patterns).
 
 ## Wait for enrichment
 
