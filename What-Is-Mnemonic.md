@@ -2,7 +2,7 @@
 
 Mnemonic is a shared knowledge base for your team. Your team writes down how you do things, in short guides called patterns. Mnemonic stores them, and Claude Code searches them while it works.
 
-Mnemonic is early. The stack has no login, so read [Team setup](Team-Setup) before you share it.
+> **Status:** Mnemonic is in development and not ready for production. There are no official releases, the images are development builds, things will change and break, and the stack has no login. Read [Team setup](Team-Setup) before you share it.
 
 ## Who it's for
 

@@ -7,4 +7,4 @@ Mnemonic is a shared knowledge base for a team that uses Claude Code. You load p
 - [Team setup](Team-Setup): run it on a shared server for your team.
 - [Writing patterns](Writing-Patterns): write good patterns, check them, and load a folder of them.
 
-Mnemonic is early. The stack here has no login, so keep it on a machine or network you trust.
+> **Status:** Mnemonic is in development and not ready for production. There are no official releases, the images are development builds, things will change and break, and the stack here has no login. Try it, give feedback, and keep it on a machine or network you trust.
