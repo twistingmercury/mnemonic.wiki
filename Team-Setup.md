@@ -17,7 +17,7 @@ The repo has a second stack, `deploy/docker-compose.yaml`, that puts a gateway w
 
 ## What you need
 
-- A machine with enough memory and disk for the images and data. TODO: measure and fill in the minimum RAM and free disk. These figures are not measured yet.
+- A machine that runs Docker comfortably. Mnemonic starts six containers, including two databases (Postgres and Neo4j). Their data lives in two Docker volumes that grow as you add patterns.
 - Docker with Docker Compose v2.
 - An OpenAI API key with access to `text-embedding-3-large` (embeddings) and `gpt-4o-mini` (concept extraction).
 
