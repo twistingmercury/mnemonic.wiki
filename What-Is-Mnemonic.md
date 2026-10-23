@@ -63,7 +63,7 @@ Search by meaning on its own would miss that link. Two patterns can share no wor
 
 ## What it costs
 
-Loading a pattern and searching both call OpenAI, on the account that owns the API key. Loading also calls OpenAI to pick out the concepts. Every pattern you load and every search costs you money.
+Loading a pattern and searching both call OpenAI, on the account that owns the API key. Loading also calls OpenAI to pick out the concepts. OpenAI charges for those calls, but the models Mnemonic uses are very cheap, so a team's day-to-day use is unlikely to add up to much. It isn't free, though, and the charges show up on that account's bill.
 
 A shared server uses one key, so one account pays for the whole team. Agree on who owns that key and who watches the bill before your team starts searching.
 

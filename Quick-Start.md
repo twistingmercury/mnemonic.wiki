@@ -10,7 +10,7 @@ This gets Mnemonic running on one machine, ready to search from Claude Code. Set
 
 - Docker, with Docker Compose v2 (Compose is the tool that starts several containers together). Check with `docker compose version`.
 - Git, `curl` and `jq` (command-line tools for web requests and reading JSON).
-- An OpenAI API key. Every pattern you load and every search calls OpenAI on this key's account, so it costs money.
+- An OpenAI API key. Every pattern you load and every search calls OpenAI on this key's account. The models are very cheap, but it isn't free.
 - Claude Code, on the same machine.
 
 ## Get the files
@@ -114,7 +114,7 @@ curl -s -G localhost:8080/v1/api/patterns/search \
   -d threshold=0.7 | jq '.results[] | {pattern_name, similarity}'
 ```
 
-Searches cost OpenAI usage, just like loading a pattern.
+Searches call OpenAI too, just like loading a pattern. It's a tiny charge each time.
 
 ## Stop the stack
 
