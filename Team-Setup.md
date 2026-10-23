@@ -106,7 +106,7 @@ The compose file uses development defaults: the password `mnemonic_dev` for Post
 - Neo4j: `NEO4J_AUTH`, `MNEMONIC_DATABASE_NEO4J_PASSWORD`, and the password in the health check command.
 - RabbitMQ: `RABBITMQ_DEFAULT_PASS`, and `MNEMONIC_QUEUE_RABBITMQ_PASSWORD` in `mnemonic-api` and `mnemonic-enricher`.
 
-Pick the new passwords before the first start. TODO: test changing the passwords on a server that already has data, then write those steps here. Until then, the only tested route is `down -v` and a fresh start, which deletes the patterns.
+Set the new passwords before the first start. Changing them on a server that already has data is not covered here. The only tested route is `down -v` and a fresh start, which deletes the patterns.
 
 ## Troubleshooting
 
