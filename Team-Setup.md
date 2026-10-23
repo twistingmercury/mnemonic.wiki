@@ -55,7 +55,7 @@ The MCP server only reads. Teammates can search, but they cannot change patterns
 
 Load patterns the way the [Quick start](Quick-Start#load-a-test-pattern) shows, with the server's address in place of `localhost`. Each pattern you load costs OpenAI usage.
 
-[mnemonic-patterns](https://github.com/twistingmercury/mnemonic-patterns) has a script for loading a set of patterns in one go. It is an example to follow, not yet checked against this setup.
+[mnemonic-patterns](https://github.com/twistingmercury/mnemonic-patterns) has a script for loading a set of patterns in one go. It works with this stack as is. Clone it and run `make load`. You need `curl`, `jq` and [mikefarah's `yq`](https://github.com/mikefarah/yq) (version 4). It talks to `http://localhost:8080` unless you set `MNEMONIC_BASE_URL`. It is safe to run again: patterns that already exist are skipped. Each pattern loaded costs OpenAI usage.
 
 ## Checking it works
 
