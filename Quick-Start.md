@@ -1,5 +1,7 @@
 # Quick start
 
+Not sure Mnemonic fits your team yet? Read [What is Mnemonic](What-Is-Mnemonic) first.
+
 This gets Mnemonic running on one machine and searchable from Claude Code. For a shared server, read [Team setup](Team-Setup) next.
 
 > **Warning:** This stack has no login. Anyone who can reach ports 8080 and 8081 can read patterns, and anyone who can reach the API can add, change and delete them. Run it on your own machine, or on a private network or VPN. Never on the open internet.
