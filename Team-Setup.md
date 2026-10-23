@@ -118,11 +118,11 @@ Compose reports that a port is taken. Most often it is the other stack. Stop it,
 docker compose -f docker-compose.yaml down
 ```
 
-Run it from the `deploy` folder. If something else holds the port, change the host number (the left side) in the file's `ports:` entry, for example `"9080:8080"` for the API. Then use `9080` in your commands and Claude Code settings.
+Run it from the `deploy` folder. That stack asks for its own key variable, `MNEMONIC_OPENAI_API_EMBEDDINGS_KEY`, even to stop, so if Compose complains, set it to any value (`down` does not use it). If something else holds the port, change the host number (the left side) in the file's `ports:` entry, for example `"9080:8080"` for the API. Then use `9080` in your commands and Claude Code settings.
 
 ### The key is missing
 
-Compose stops with `set MNEMONIC_OPENAI_API_KEY`. Export the variable in the same terminal you run Compose from, then run the command again.
+Compose stops with `set MNEMONIC_OPENAI_API_KEY`. This applies to every `docker compose` command on this stack, including `down`, `ps` and `logs`, not just `up`. Export the variable in the same terminal you run Compose from, then run the command again.
 
 ### Enrichment failed
 

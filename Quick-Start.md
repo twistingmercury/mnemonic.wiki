@@ -29,7 +29,7 @@ export MNEMONIC_OPENAI_API_KEY="sk-your-key-here"
 docker compose -f docker-compose.noauth.yaml up -d --wait
 ```
 
-Use your own key in place of `sk-your-key-here`. If the variable is not set, Compose stops and tells you which one is missing.
+Use your own key in place of `sk-your-key-here`. If the variable is not set, Compose stops and tells you which one is missing. The same goes for every other `docker compose` command on this stack (`down`, `ps`, `logs`), so export the key in each new terminal you run them from.
 
 The first start downloads the images from GitHub's container registry (ghcr.io). They are public development builds (`latest-dev`), so expect them to change often. `--wait` returns once everything is healthy.
 
