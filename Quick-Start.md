@@ -2,14 +2,14 @@
 
 Not sure Mnemonic fits your team yet? Read [What is Mnemonic](What-Is-Mnemonic) first.
 
-This gets Mnemonic running on one machine and searchable from Claude Code. For a shared server, read [Team setup](Team-Setup) next.
+This gets Mnemonic running on one machine, ready to search from Claude Code. Setting up a shared server? Read [Team setup](Team-Setup) next.
 
-> **Warning:** This stack has no login. Anyone who can reach ports 8080 and 8081 can read patterns, and anyone who can reach the API can add, change and delete them. Run it on your own machine, or on a private network or VPN. Never on the open internet.
+> **Warning:** This stack has no login. Anyone who can reach ports 8080 and 8081 can read patterns, and anyone who can reach the API can add, change and delete them. Keep it on your own machine, or on a private network or VPN. Never on the open internet.
 
 ## What you need
 
-- Docker with Docker Compose v2. Check with `docker compose version`.
-- Git, `curl` and `jq`.
+- Docker, with Docker Compose v2 (Compose is the tool that starts several containers together). Check with `docker compose version`.
+- Git, `curl` and `jq` (command-line tools for web requests and reading JSON).
 - An OpenAI API key. Every pattern you load and every search calls OpenAI on this key's account, so it costs money.
 - Claude Code, on the same machine.
 
@@ -24,18 +24,18 @@ You only need `docker-compose.noauth.yaml` from this folder.
 
 ## Start the stack
 
-Set your key in the terminal you start the stack from, then start it:
+Set your key in the terminal you'll start the stack from, then start it:
 
 ```bash
 export MNEMONIC_OPENAI_API_KEY="sk-your-key-here"
 docker compose -f docker-compose.noauth.yaml up -d --wait
 ```
 
-Use your own key in place of `sk-your-key-here`. If the variable is not set, Compose stops and tells you which one is missing. The same goes for every other `docker compose` command on this stack (`down`, `ps`, `logs`), so export the key in each new terminal you run them from.
+Use your own key in place of `sk-your-key-here`. If the variable isn't set, Compose stops and tells you which one is missing. The same goes for every other `docker compose` command on this stack (`down`, `ps`, `logs`), so export the key in each new terminal you run them from.
 
-The first start downloads the images from GitHub's container registry (ghcr.io). They are public development builds (`latest-dev`), so expect them to change often. `--wait` returns once everything is healthy.
+The first start downloads the images from GitHub's container registry (ghcr.io), where Docker images are stored. They're public development builds (`latest-dev`), so expect them to change often. `--wait` returns once everything is healthy.
 
-This stack and the one with login both use ports 8080 and 8081. Stop one before you start the other.
+This stack and the one with login both use ports 8080 and 8081, so stop one before you start the other.
 
 ## Check health
 
@@ -43,9 +43,9 @@ This stack and the one with login both use ports 8080 and 8081. Stop one before 
 curl -s localhost:8080/health | jq .
 ```
 
-The output reports PostgreSQL, Neo4j, RabbitMQ and the OpenAI embedding model. If something is not healthy, see [troubleshooting](Team-Setup#troubleshooting).
+The output reports PostgreSQL, Neo4j, RabbitMQ and the OpenAI embedding model. If something isn't healthy, see [troubleshooting](Team-Setup#troubleshooting).
 
-To see which version you are running:
+To see which version you're running:
 
 ```bash
 curl -s localhost:8080/version
@@ -69,11 +69,11 @@ curl -s -X POST localhost:8080/v1/api/patterns \
   }'
 ````
 
-The API answers `202 Accepted`. It has saved the pattern and will add the search data in the background. The `[//]: pattern` lines mark the sections that get searched. To write your own, see [Writing patterns](Writing-Patterns).
+The API answers `202 Accepted`, which means it saved the pattern and will add the search data in the background. The `[//]: pattern` lines mark the sections that get searched. To write your own, see [Writing patterns](Writing-Patterns).
 
 ## Wait for enrichment
 
-Enrichment makes each section searchable by meaning. Check on it:
+Enrichment is the step that makes each section searchable by meaning. To check on it:
 
 ```bash
 curl -s localhost:8080/v1/api/patterns | jq '.data[].enrichment_status'
@@ -85,7 +85,7 @@ Wait until it shows `"enriched"`. A test pattern takes a few seconds. If it show
 curl -s localhost:8080/v1/api/patterns/PATTERN_ID | jq .enrichment_error
 ```
 
-The enricher retries on its own, so some failures clear up. A wrong key does not.
+The enricher (the worker that does enrichment) retries on its own, so some failures clear up. A wrong key does not clear up on its own.
 
 ## Connect Claude Code
 

@@ -1,22 +1,22 @@
 # What is Mnemonic
 
-Mnemonic is a shared knowledge base for your team. Your team writes down how you do things, in short guides called patterns. Mnemonic stores them, and Claude Code searches them while it works.
+Mnemonic is a shared knowledge base for your team. Your team writes down how you do things in short guides called patterns. Mnemonic stores them, and Claude Code searches them while it works.
 
-> **Status:** Mnemonic is in development and not ready for production. There are no official releases, the images are development builds, things will change and break, and the stack has no login. Read [Team setup](Team-Setup) before you share it.
+> **Status:** Mnemonic is still in development and isn't ready for production. There are no official releases, the images are development builds, things will change and break, and the stack has no login. Read [Team setup](Team-Setup) before you share it.
 
 ## Who it's for
 
-Teams that already use Claude Code and want everyone working from the same conventions. A solo user can use it too, to keep their own patterns in one searchable place.
+Teams that already use Claude Code and want everyone working from the same conventions. A solo user can use it too, to keep their own patterns in one place they can search.
 
 ## The problem
 
-Claude Code does better with context: how your team names things, which error style you use, which deploy steps are safe. Without a shared source, that context drifts.
+Claude Code works better with context: how your team names things, which error style you use, which deploy steps are safe. Without one shared source, that context drifts.
 
-- Each person builds their own agents, skills and tricks. After a while you have a dozen slightly different setups.
+- Everyone builds their own agents, skills and tricks. After a while you end up with a dozen slightly different setups.
 - New people start from scratch, copying whatever a teammate happens to have.
-- Useful know-how sits in one person's head or one person's config.
+- Useful know-how lives in one person's head or one person's config.
 
-Mnemonic gives the team one place for that knowledge, so everyone's Claude Code reaches the same answers.
+Mnemonic gives the team one place for that knowledge, so everyone's Claude Code comes back with the same answers.
 
 ```mermaid
 flowchart LR
@@ -27,9 +27,9 @@ flowchart LR
 
 ## You stay in charge
 
-Mnemonic never routes a request or decides anything. Claude Code searches it when you ask for a search, or when a skill you set up does the asking. Nothing happens behind your back.
+Mnemonic never routes a request or makes decisions. Claude Code searches it when you ask for a search, or when a skill you set up does the asking. Nothing happens behind your back.
 
-When an answer is off, the fix is in the patterns. Improve the one that should have matched, or add the one that is missing, and the next search gets better.
+When an answer is off, the fix is in the patterns. Improve the one that should have matched, or add the one that's missing. The next search will be better.
 
 ## How Claude Code reads it
 
@@ -43,15 +43,15 @@ For example, you can tell Claude Code "Search Mnemonic for how to wrap errors in
 
 Each person adds the server to their own Claude Code once, with one command. [Team setup](Team-Setup#connecting-teammates) shows how.
 
-Claude Code can only read. It cannot add, change or delete anything in Mnemonic.
+Claude Code can only read. It can't add, change or delete anything in Mnemonic.
 
 ## How knowledge gets in
 
-Patterns go in through the REST API, which is the only way to write. An admin, a script or a CI job posts a pattern. Mnemonic saves it and answers `202 Accepted` right away.
+The REST API (a set of web addresses that accept requests) is the only way to write patterns. An admin, a script or a CI job (an automated build step) posts a pattern. Mnemonic saves it and answers `202 Accepted` right away.
 
-Then enrichment runs in the background. It makes each marked section searchable, which usually takes a few seconds. Until it finishes, the pattern is saved but not yet searchable.
+Then enrichment runs in the background. It makes each marked section searchable, which usually takes a few seconds. Until it finishes, the pattern is saved but can't be searched yet.
 
-Each section you mark for search becomes its own search result, so write sections that make sense on their own. [Writing patterns](Writing-Patterns) covers how to do that.
+Each section you mark for search becomes its own search result, so write sections that make sense on their own. [Writing patterns](Writing-Patterns) shows you how.
 
 ## How patterns connect
 
@@ -59,22 +59,22 @@ Search by meaning finds text that sounds like your question. It misses patterns 
 
 Mnemonic also picks out concepts from each pattern, such as "error handling" or "Go". Patterns that share enough concepts get linked. For example, a `go-error-handling` pattern and an `api-error-responses` pattern use different words, but both are about error handling. They link through that shared concept, so a search for one can point you to the other.
 
-Embeddings alone would miss that link. Two patterns can share no words and still both cover the same internal service or the same compliance rule. The graph is what catches those.
+Search by meaning on its own would miss that link. Two patterns can share no words and still both cover the same internal service or the same compliance rule. The graph is what catches those.
 
 ## What it costs
 
-Loading a pattern and searching both call OpenAI, on the account that owns the API key. Loading also calls OpenAI to pick out the concepts. Every pattern you load and every search costs money.
+Loading a pattern and searching both call OpenAI, on the account that owns the API key. Loading also calls OpenAI to pick out the concepts. Every pattern you load and every search costs you money.
 
 A shared server uses one key, so one account pays for the whole team. Agree on who owns that key and who watches the bill before your team starts searching.
 
 ## What it is not
 
-- **Not a chatbot.** It does not answer prompts. Claude Code does that.
-- **Not a model host.** It runs no AI model of its own. It calls OpenAI.
-- **Not an orchestrator.** It does not route work or decide what Claude Code does.
+- **Not a chatbot.** It doesn't answer prompts. Claude Code does that.
+- **Not a model host.** It doesn't run an AI model of its own. It calls OpenAI.
+- **Not an orchestrator.** It doesn't route work or decide what Claude Code does.
 
 ## Next steps
 
-- [Quick start](Quick-Start): run Mnemonic on one machine and search it from Claude Code.
-- [Team setup](Team-Setup): run it on a shared server for your team.
+- [Quick start](Quick-Start): get Mnemonic running on one machine and search it from Claude Code.
+- [Team setup](Team-Setup): set it up on a shared server for your team.
 - [Writing patterns](Writing-Patterns): write patterns that search well.

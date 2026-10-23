@@ -1,10 +1,10 @@
 # Writing patterns
 
-A pattern is a short guide that Claude Code can search. This page covers how to write one, check it, and load a folder of them. It assumes the plain stack from [Quick start](Quick-Start) is running. That stack has no login, so anyone who can reach the API can change or delete patterns.
+A pattern is a short guide that Claude Code can search. This page covers how to write one, check it, and load a folder of them. It assumes you have the plain stack from [Quick start](Quick-Start) running. That stack has no login, so anyone who can reach the API can change or delete patterns.
 
 ## What a pattern is
 
-A pattern is one Markdown file about one topic. You load it into Mnemonic once. Claude Code then finds the parts that match what it is working on, and reads them.
+A pattern is one Markdown file (plain text with light formatting) about one topic. You load it into Mnemonic once. Claude Code then finds the parts that match what it's working on, and reads them.
 
 ## What makes a good pattern
 
@@ -37,13 +37,13 @@ Some things to know about these fields:
 
 ### Allowed languages
 
-These are the API's defaults. An operator can change the list on the server.
+These are the API's defaults. Whoever runs the server can change the list.
 
 `agnostic`, `bash`, `c`, `cpp`, `csharp`, `cql`, `cypher`, `dart`, `delphi`, `docker`, `elixir`, `erlang`, `go`, `json`, `java`, `javascript`, `kotlin`, `lua`, `markdown`, `matlab`, `mql`, `objective-c`, `perl`, `php`, `plsql`, `powershell`, `python`, `r`, `react`, `ruby`, `rust`, `scala`, `shell`, `sql`, `swift`, `terraform`, `toml`, `tsql`, `typescript`, `visual-basic`, `yaml`, `zig`
 
 Use `agnostic` for patterns that apply to any language.
 
-The folder loader checks against its own copy of this list, and that copy does not include `terraform` yet. A `terraform` file fails the folder check, even though the API accepts it.
+The folder loader checks against its own copy of this list, and that copy doesn't include `terraform` yet. A `terraform` file fails the folder check, even though the API accepts it.
 
 ### Allowed domains
 
@@ -61,13 +61,13 @@ Put the marker on its own line, directly above a heading (`##` or `###`). Blank 
 
 Some rules that catch people out:
 
-- The marker must match exactly. No spaces around it, and LF line endings. A file saved with Windows CRLF line endings is not recognized.
+- The marker must match exactly. No spaces around it, and the file needs LF line endings (plain Unix line breaks). A file saved with Windows CRLF line endings isn't recognized.
 - Text above the first marker is stored with the pattern, but it is never searched. Put the `## Overview` there. The folder loader requires an `## Overview` section, but the API does not.
 - A heading without its own marker belongs to the section above it. An `### Example` under a marker stays in that section's result. Add a marker before it if it should stand alone.
 - Keep headings to 255 characters or fewer.
-- The folder loader refuses a file with no marker. The API would still accept it, and search would then return the whole body as one result. Do not rely on that.
+- The folder loader refuses a file with no marker. The API would still accept it, and search would then return the whole body as one result. Don't rely on that.
 
-Here is a small complete file:
+Here's a small complete file:
 
 ````markdown
 ---
@@ -113,7 +113,7 @@ if errors.Is(err, fs.ErrNotExist) {
 
 ## Check your files
 
-The [mnemonic-patterns](https://github.com/twistingmercury/mnemonic-patterns) repo has a validator. It checks the required fields, the allowed values, the marker and the `## Overview` section. It does not talk to the server. You need `jq` and mikefarah's `yq` (version 4).
+The [mnemonic-patterns](https://github.com/twistingmercury/mnemonic-patterns) repo has a validator. It checks the required fields, the allowed values, the marker and the `## Overview` section. It doesn't talk to the server. You need `jq` and mikefarah's `yq` (version 4).
 
 ```bash
 git clone https://github.com/twistingmercury/mnemonic-patterns.git
@@ -155,9 +155,9 @@ A few rules of the loader:
 
 ## After loading
 
-Loading returns right away, but the pattern is not searchable yet. Mnemonic makes an embedding for each marked section, which is what lets search match by meaning. Each section starts as `pending`, then becomes `enriched`, or `failed` if something went wrong. Search only returns sections that are `enriched`.
+Loading returns right away, but the pattern isn't searchable yet. Mnemonic makes an embedding (a numeric fingerprint of the text's meaning) for each marked section. That's what lets search match by meaning. Each section starts as `pending`, then becomes `enriched`, or `failed` if something went wrong. Search only returns sections that are `enriched`.
 
-Check the status of your patterns. The list shows 20 by default and up to 100 per call. Use `next_cursor` for more:
+Check the status of your patterns. The list shows 20 by default and up to 100 per call. Use `next_cursor` to get more:
 
 ```bash
 curl -s 'localhost:8080/v1/api/patterns?limit=100' | jq '.data[] | {name, enrichment_status}'
@@ -174,7 +174,7 @@ curl -s 'localhost:8080/v1/api/patterns?limit=100' \
   | jq -r '.data[] | select(.name == "go-error-handling") | .id'
 ```
 
-Write the full pattern to a JSON file, in the same shape as the create request in [Quick start](Quick-Start#load-a-test-pattern). Send every field, not only the ones you changed. `content` is the Markdown body, as a JSON string. Then send it:
+Write the full pattern to a JSON file (a plain-text data format), in the same shape as the create request in [Quick start](Quick-Start#load-a-test-pattern). Send every field, not only the ones you changed. `content` is the Markdown body, as a JSON string. Then send it:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' -X PUT localhost:8080/v1/api/patterns/PATTERN_ID \
@@ -185,10 +185,10 @@ curl -s -o /dev/null -w '%{http_code}\n' -X PUT localhost:8080/v1/api/patterns/P
 A `204` means it worked. Keep these in mind:
 
 - A PUT replaces the whole pattern. Optional fields you leave out are cleared.
-- Every update re-enriches the pattern. Its status goes back to `pending`, and search does not return it until the sections are `enriched` again.
+- Every update re-enriches the pattern. Its status goes back to `pending`, and search won't return it until the sections are `enriched` again.
 - Renaming a pattern to a name another pattern already uses returns `409`.
 
-If your files are the source of truth, deleting the pattern and running `make load` again is simpler. See the next section.
+If your files are the source of truth (the copy you trust most), deleting the pattern and running `make load` again is simpler. See the next section.
 
 ## Delete a pattern
 
@@ -198,4 +198,4 @@ curl -s -o /dev/null -w '%{http_code}\n' -X DELETE localhost:8080/v1/api/pattern
 
 A `204` means it worked. The pattern and its sections are removed, and search stops returning them.
 
-Deleting through the API does not delete the file. The next `make load` loads it again. To remove it for good, delete the file too.
+Deleting through the API doesn't delete the file. The next `make load` loads it again. To remove it for good, delete the file too.
